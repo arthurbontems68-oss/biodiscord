@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion — Forum</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --sidebar: #171a21;
+      --panel: #1e222b;
+      --panel-2: #252a36;
+      --text: #eceff4;
+      --muted: #9aa2b1;
+      --accent: #5865f2;
+      --accent-hover: #4752c4;
+      --border: #2c313c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .auth-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .auth-card h1 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+    .auth-card input, .auth-card button { width: 100%; margin-top: 10px; }
+    input {
+      font: inherit; font-size: 13px;
+      background: var(--sidebar); color: var(--text);
+      border: 1px solid var(--border); border-radius: 5px;
+      padding: 9px 10px;
+    }
+    input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    button {
+      font: inherit; font-size: 13px; font-weight: 500;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 5px; padding: 9px 12px; cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(88, 101, 242, 0.35);
+      user-select: none;
+    }
+    button:hover:not(:disabled) { background: var(--accent-hover); }
+    button:active:not(:disabled) { transform: scale(0.98); filter: brightness(0.9); }
+    .tap-pressed { transform: scale(0.98) !important; filter: brightness(0.88) !important; }
+    button.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    button.ghost:hover:not(:disabled) { background: #2f3646; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      padding: 1px 6px; border-radius: 4px;
+      background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
+      margin-left: 5px;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    .notice { color: #79c0ff; font-size: 12px; min-height: 22px; margin-top: 8px; }
+    .notice.err { color: #f85149; }
+  
+    /* ===== V3 : habillage « atelier » (ajout) ===== */
+    :root { --bg:#151210; --sidebar:#1b1714; --panel:#221d19; --panel-2:#2d2621; --text:#f0e9e0; --muted:#a2968a; --accent:#e8743b; --accent-hover:#cf6228; --border:#3a322b;
+      --v3-serif:"Fraunces","Iowan Old Style",Georgia,serif; --v3-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; }
+    body { font-family:"Instrument Sans",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+      background: radial-gradient(1200px 520px at 8% -10%, rgba(232,116,59,.10), transparent 60%), var(--bg); }
+    body::after { content:""; position:fixed; top:0; right:0; bottom:0; left:0; pointer-events:none; opacity:.055; mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+    button, a.btn { border-radius:4px !important; font-weight:600; }
+    .tag { border-radius:3px; font-family:var(--v3-mono); font-weight:500; }
+    ::selection { background:var(--accent); color:#1a120c; }
+
+    .auth-card { max-width:420px; border-radius:4px; padding:32px 30px 26px; border-top:3px solid var(--accent); position:relative; }
+    .auth-card h1 { font-family:var(--v3-serif); font-size:28px; font-weight:700; letter-spacing:-.02em; line-height:1.1; }
+    input { border-radius:4px; padding:11px 12px; font-size:14px; }
+    button { padding:11px 12px; font-size:14px; }
+    .pw-wrap { position:relative; }
+    .pw-wrap input { padding-right:78px; }
+    .pw-wrap .pw-toggle { position:absolute; right:6px; top:50%; transform:translateY(-50%); margin:0; width:auto; padding:5px 10px; font-size:11px; font-family:var(--v3-mono); background:transparent; color:var(--muted); border:1px solid var(--border); }
+    .pw-wrap .pw-toggle:hover:not(:disabled) { background:var(--panel-2); color:var(--text); }
+    .caps-hint { font-family:var(--v3-mono); font-size:11px; color:#e3b341; min-height:16px; margin-top:6px; }
+    .back-link { display:inline-block; margin-top:16px; color:var(--muted); font-size:12px; font-family:var(--v3-mono); text-decoration:none; }
+    .back-link:hover { color:var(--accent); }
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="guest-screen" class="auth-wrap">
+    <form id="auth-form" class="auth-card" novalidate>
+      <h1>Connexion au forum <span class="tag">v19</span></h1>
+      <div class="muted">Connecte-toi ou crée un compte avec ton pseudo et ton mot de passe.</div>
+      <div id="guest-notice" class="notice"></div>
+
+      <input type="text" id="auth-username" placeholder="Pseudo" autocomplete="username" />
+      <input type="password" id="auth-password" placeholder="Mot de passe" autocomplete="current-password" />
+
+      <button type="button" id="btn-login">Se connecter</button>
+      <button type="button" id="btn-signup" class="ghost">Créer un compte</button>
+    </form>
+  </div>
+
+
+<script>
+/* V3 : afficher/masquer le mot de passe, alerte Verr. Maj, et fin de la connexion automatique après 3 s
+   (elle se déclenchait pendant la saisie et faisait échouer la création de compte). */
+(function(){
+  var u=document.getElementById('auth-username'), p=document.getElementById('auth-password');
+  if(!u||!p) return;
+  ['input','change'].forEach(function(ev){
+    [u,p].forEach(function(f){ f.addEventListener(ev,function(e){ e.stopPropagation(); },true); });
+  });
+  var wrap=document.createElement('div'); wrap.className='pw-wrap';
+  p.parentNode.insertBefore(wrap,p); wrap.appendChild(p);
+  var t=document.createElement('button'); t.type='button'; t.className='pw-toggle'; t.textContent='Afficher'; t.setAttribute('aria-label','Afficher ou masquer le mot de passe');
+  t.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); var s=p.type==='password'; p.type=s?'text':'password'; t.textContent=s?'Masquer':'Afficher'; });
+  wrap.appendChild(t);
+  var hint=document.createElement('div'); hint.className='caps-hint'; wrap.parentNode.insertBefore(hint,wrap.nextSibling);
+  p.addEventListener('keyup',function(e){ hint.textContent=(e.getModifierState&&e.getModifierState('CapsLock'))?'⚠ Verr. Maj est activé':''; });
+  p.addEventListener('blur',function(){ hint.textContent=''; });
+  var card=document.getElementById('auth-form'); var a=document.createElement('a'); a.href='index.html'; a.className='back-link'; a.textContent='← Retour à l’accueil'; card.appendChild(a);
+})();
+</script>
+<script>
+  window.__errs = [];
+  window.onerror = function (m, s, l) { window.__errs.push(m + ' (ligne ' + l + ')'); };
+</script>
+<script>
+(async function() {
+  "use strict";
+  var _a, _b, _c, _d;
+  var __urls = [
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.8/dist/umd/supabase.js",
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.21.0/dist/umd/supabase.js",
+    "https://unpkg.com/@supabase/supabase-js@2.39.8/dist/umd/supabase.js",
+    "https://unpkg.com/@supabase/supabase-js@2.4.1/dist/umd/supabase.js"
+  ];
+  for (var __i = 0; __i < __urls.length && !(window.supabase && window.supabase.createClient); __i++) {
+    await new Promise(function (res) {
+      var s = document.createElement("script");
+      s.src = __urls[__i];
+      s.onload = res;
+      s.onerror = function () { window.__errs.push("non charge : " + __urls[__i]); res(); };
+      document.head.appendChild(s);
+    });
+  }
+  var __n = document.getElementById("guest-notice");
+  if (!window.supabase || !window.supabase.createClient) {
+    if (__n) { __n.textContent = "Librairie non chargee. " + window.__errs.join(" | "); __n.className += " err"; }
+    return;
+  }
+  if (__n) { __n.textContent = ""; __n.className = "notice"; }
+  const createClient = window.supabase.createClient;
+  const SUPABASE_URL = "https://sdgkdiybppvsclgakdem.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_eSAcsSsTMF9p5jBUa0tIkA_XnsH3nxP";
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const FORUM_PAGE = "forums.html";
+  const setNotice = (msg, isErr = false) => {
+    const el = document.getElementById("guest-notice");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.classList.toggle("err", !!isErr);
+  };
+  function normalizeUsername(raw) {
+    return (raw || "").trim().replace(/\s+/g, " ");
+  }
+  function usernameToSynthEmail(raw) {
+    const clean = normalizeUsername(raw).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9._-]/g, "_");
+    const safe = clean || "membre";
+    return `${safe}@forum.local`;
+  }
+  async function isUsernameTaken(rawUsername) {
+    const target = normalizeUsername(rawUsername).toLowerCase();
+    if (!target) return false;
+    const { data, error } = await supabase.from("profiles").select("id, username");
+    if (error || !data) return false;
+    return data.some((p) => normalizeUsername(p.username || "").toLowerCase() === target);
+  }
+  function bindUniversalTap(el, handler) {
+    if (!el || typeof handler !== "function") return;
+    if (el.dataset.tapBound === "1") return;
+    el.dataset.tapBound = "1";
+    let lastFireAt = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchMoved = false;
+    const invoke = (ev) => {
+      if (el.disabled) return;
+      const now = Date.now();
+      if (now - lastFireAt < 220) return;
+      lastFireAt = now;
+      try {
+        const res = handler(ev);
+        if (res && typeof res.catch === "function") {
+          res.catch((err) => setNotice(err && err.message ? err.message : "Erreur action", true));
+        }
+      } catch (err) {
+        setNotice(err && err.message ? err.message : "Erreur action", true);
+      }
+    };
+    el.addEventListener("touchstart", (ev) => {
+      if (el.disabled) return;
+      const t = ev.touches && ev.touches[0];
+      touchStartX = t ? t.clientX : 0;
+      touchStartY = t ? t.clientY : 0;
+      touchMoved = false;
+      el.classList.add("tap-pressed");
+    }, { passive: true });
+    el.addEventListener("touchmove", (ev) => {
+      const t = ev.touches && ev.touches[0];
+      if (!t) return;
+      if (Math.abs(t.clientX - touchStartX) > 12 || Math.abs(t.clientY - touchStartY) > 12) {
+        touchMoved = true;
+        el.classList.remove("tap-pressed");
+      }
+    }, { passive: true });
+    el.addEventListener("touchend", (ev) => {
+      el.classList.remove("tap-pressed");
+      if (touchMoved || el.disabled) return;
+      if (ev.cancelable) ev.preventDefault();
+      invoke(ev);
+    }, { passive: false });
+    el.addEventListener("touchcancel", () => {
+      el.classList.remove("tap-pressed");
+    }, { passive: true });
+    el.addEventListener("click", (ev) => {
+      if (el.disabled) return;
+      if (ev.cancelable) ev.preventDefault();
+      invoke(ev);
+    });
+  }
+  function goToForum() {
+    window.location.href = FORUM_PAGE;
+  }
+  let autoLoginTimer = null;
+  let countdownInterval = null;
+  function clearAutoLoginTimers() {
+    if (autoLoginTimer) {
+      clearTimeout(autoLoginTimer);
+      autoLoginTimer = null;
+    }
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+    }
+  }
+  let isSigningUp = false;
+  async function handleSignupSubmit() {
+    var _a2;
+    clearAutoLoginTimers();
+    if (isSigningUp) return;
+    const btn = document.getElementById("btn-signup");
+    const username = normalizeUsername(document.getElementById("auth-username").value);
+    const password = document.getElementById("auth-password").value;
+    if (!username || !password) return setNotice("Remplis le pseudo et le mot de passe.", true);
+    if (username.length < 2) return setNotice("Le pseudo doit contenir au moins 2 caract\xE8res.", true);
+    if (password.length < 6) return setNotice("Le mot de passe doit contenir au moins 6 caract\xE8res.", true);
+    isSigningUp = true;
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Cr\xE9ation...";
+    }
+    setNotice("V\xE9rification du pseudo...");
+    try {
+      const taken = await isUsernameTaken(username);
+      if (taken) {
+        setNotice("Ce pseudo est d\xE9j\xE0 utilis\xE9. Choisis-en un autre.", true);
+        return;
+      }
+      const email = usernameToSynthEmail(username);
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { username } }
+      });
+      if (error) {
+        const low = (error.message || "").toLowerCase();
+        if (low.includes("already registered") || low.includes("already been registered")) {
+          return setNotice("Ce pseudo est d\xE9j\xE0 utilis\xE9. Choisis-en un autre.", true);
+        }
+        if (low.includes("password")) {
+          return setNotice("Mot de passe invalide (6 caract\xE8res minimum).", true);
+        }
+        return setNotice(error.message, true);
+      }
+      if (!(data == null ? void 0 : data.session)) {
+        const { data: loginData, error: loginErr } = await supabase.auth.signInWithPassword({ email, password });
+        if (loginErr || !(loginData == null ? void 0 : loginData.session)) {
+          return setNotice("Compte cr\xE9\xE9, mais connexion impossible. Dans Supabase, d\xE9sactive \xAB Confirm email \xBB puis clique sur Se connecter.", true);
+        }
+      }
+      if ((_a2 = data == null ? void 0 : data.user) == null ? void 0 : _a2.id) {
+        await supabase.from("profiles").update({ username }).eq("id", data.user.id);
+      }
+      setNotice("Compte cr\xE9\xE9 ! Redirection vers le forum...");
+      goToForum();
+    } catch (err) {
+      setNotice((err == null ? void 0 : err.message) || "Erreur lors de la cr\xE9ation.", true);
+    } finally {
+      isSigningUp = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Cr\xE9er un compte";
+      }
+    }
+  }
+  let isLoggingIn = false;
+  let lastLoginAttemptAt = 0;
+  async function handleLoginSubmit() {
+    clearAutoLoginTimers();
+    const now = Date.now();
+    if (isLoggingIn || now - lastLoginAttemptAt < 120) return;
+    lastLoginAttemptAt = now;
+    const btn = document.getElementById("btn-login");
+    const username = normalizeUsername(document.getElementById("auth-username").value);
+    const password = document.getElementById("auth-password").value;
+    if (!username || !password) {
+      return setNotice("Remplis ton pseudo et ton mot de passe.", true);
+    }
+    isLoggingIn = true;
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Connexion...";
+    }
+    setNotice("Connexion en cours...");
+    try {
+      const email = usernameToSynthEmail(username);
+      const { data: authData, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        const msg = error.message === "Invalid login credentials" ? "Pseudo ou mot de passe incorrect." : error.message;
+        setNotice(msg, true);
+        return;
+      }
+      if (!(authData == null ? void 0 : authData.session)) {
+        setNotice("Connexion refus\xE9e.", true);
+        return;
+      }
+      setNotice("Connect\xE9 ! Ouverture du forum...");
+      goToForum();
+    } catch (err) {
+      setNotice((err == null ? void 0 : err.message) || "Erreur r\xE9seau lors de la connexion.", true);
+    } finally {
+      isLoggingIn = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Se connecter";
+      }
+    }
+  }
+  function scheduleAutoLoginIfReady() {
+    var _a2, _b2;
+    clearAutoLoginTimers();
+    const u = normalizeUsername(((_a2 = document.getElementById("auth-username")) == null ? void 0 : _a2.value) || "");
+    const p = ((_b2 = document.getElementById("auth-password")) == null ? void 0 : _b2.value) || "";
+    if (!u || !p) {
+      setNotice("");
+      return;
+    }
+    let secondsLeft = 3;
+    setNotice(`Connexion automatique dans ${secondsLeft}s...`);
+    countdownInterval = setInterval(() => {
+      secondsLeft -= 1;
+      if (secondsLeft > 0) {
+        setNotice(`Connexion automatique dans ${secondsLeft}s...`);
+      } else {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+    }, 1e3);
+    autoLoginTimer = setTimeout(() => {
+      var _a3, _b3;
+      clearAutoLoginTimers();
+      const curU = normalizeUsername(((_a3 = document.getElementById("auth-username")) == null ? void 0 : _a3.value) || "");
+      const curP = ((_b3 = document.getElementById("auth-password")) == null ? void 0 : _b3.value) || "";
+      if (curU && curP && !isLoggingIn && !isSigningUp) {
+        handleLoginSubmit();
+      }
+    }, 3e3);
+  }
+  (_a = document.getElementById("auth-form")) == null ? void 0 : _a.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleLoginSubmit();
+  });
+  for (const fieldId of ["auth-username", "auth-password"]) {
+    (_b = document.getElementById(fieldId)) == null ? void 0 : _b.addEventListener("input", scheduleAutoLoginIfReady);
+    (_c = document.getElementById(fieldId)) == null ? void 0 : _c.addEventListener("change", scheduleAutoLoginIfReady);
+    (_d = document.getElementById(fieldId)) == null ? void 0 : _d.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.keyCode === 13) {
+        e.preventDefault();
+        handleLoginSubmit();
+      }
+    });
+  }
+  bindUniversalTap(document.getElementById("btn-login"), () => handleLoginSubmit());
+  bindUniversalTap(document.getElementById("btn-signup"), () => handleSignupSubmit());
+  const { data: existingSession } = await supabase.auth.getSession();
+  if (existingSession == null ? void 0 : existingSession.session) {
+    goToForum();
+  }
+})();
+</script>
+
+</body>
+</html>
